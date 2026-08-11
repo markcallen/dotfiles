@@ -202,3 +202,9 @@ esac
 
 # add Pulumi to the PATH
 export PATH=$PATH:/home/marka/.pulumi/bin
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/marka/.local/bin:$PATH"
+
+export PATH="/home/marka/development/flutter/bin:$PATH"

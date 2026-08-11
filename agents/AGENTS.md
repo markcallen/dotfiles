@@ -77,6 +77,21 @@ TDD execution standard (failing test → minimum impl → refactor → proof): s
 - Do not ask the user to check CI — own it.
 - Do not mark work as done while CI is red.
 
+## Google Cloud (gcloud)
+
+Always use the following account and project for all `gcloud` commands:
+
+```
+gcloud config set account mark@wepro.ai
+gcloud config set project location-map-361818
+```
+
+Or pass them explicitly per command:
+
+```
+gcloud <command> --account=mark@wepro.ai --project=location-map-361818
+```
+
 ## Secrets Management
 
 Prefer `env-secrets` over `.env` files. Full rules: see [PROJECTS.md — env-secrets](./PROJECTS.md).
