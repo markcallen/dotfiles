@@ -111,10 +111,9 @@ Java version manager.
 
 ## Secrets
 
-Prefer `env-secrets` to manage secrets — see the Secrets Management section in [AGENTS.md](./AGENTS.md).
+Prefer `env-secrets` to manage secrets — see the Secrets Management section in [AGENTS.md](~/.agents/AGENTS.md).
 - Avoid committing `.env` files to version control
 - Load with `eval $(env-secrets export)`
-- Alias for codex with AWS: `codex-local`
 
 ## Editors
 

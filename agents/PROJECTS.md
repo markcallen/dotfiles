@@ -6,7 +6,7 @@ This file is a catalog of projects built and maintained by the repo owner. When 
 
 ## env-secrets
 
-**Repo:** [github.com/markamarkmark/env-secrets](https://github.com/markamarkmark/env-secrets)
+**Repo:** [github.com/markcallen/env-secrets](https://github.com/markcallen/env-secrets)
 **Purpose:** Encrypted secret management — replaces `.env` files.
 
 ### When to use

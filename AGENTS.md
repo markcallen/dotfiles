@@ -72,6 +72,6 @@ Cross-platform (macOS/Linux) dotfiles repository using dotbot for installation. 
 - **Submodules**: Marked as `ignore=dirty`; update intentionally
 
 ## Notes
-- No Cursor/Copilot rules found; these are the established conventions
+- No editor- or tool-specific AI rule files (e.g. Cursor) found; these are the established conventions
 - Focus on cross-platform compatibility (macOS/Linux)
 - Preserve existing symlink structure managed by dotbot

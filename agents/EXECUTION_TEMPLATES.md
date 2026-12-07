@@ -42,56 +42,7 @@ Explain why Option A is best based on correctness, risk, testability, and mainte
 Proceed with: A (recommended), B, C, or alternate direction?
 ```
 
-## 2. `tasks/todo.md` Template
-
-```md
-# Task: <title>
-
-## Context
-- Owner:
-- Date:
-- Mode: <Autonomous|Approval-Required>
-- PRD Section:
-- Requirement IDs:
-
-## Scope
-- In scope:
-- Out of scope:
-
-## Acceptance Criteria
-- AC1:
-- AC2:
-
-## Constraints
-- Constraint 1
-
-## Risks and Tradeoffs
-- Risk:
-- Tradeoff:
-
-## Execution Checklist
-- [ ] Step 1 with observable outcome
-- [ ] Step 2 with observable outcome
-
-## Test Strategy
-- Unit:
-- Integration:
-- E2E:
-- Failure-path tests:
-- Requirement-to-test mapping:
-
-## Rollback Strategy
-- Trigger:
-- Rollback steps:
-- Validation after rollback:
-
-## Outcome
-- Result:
-- Evidence links/commands:
-- PRD updates:
-```
-
-## 3. `PRD.md` Section Template
+## 2. `PRD.md` Section Template
 
 ```md
 ## <Area / Feature Name>
@@ -129,18 +80,4 @@ Proceed with: A (recommended), B, C, or alternate direction?
 
 ### Change Log
 - YYYY-MM-DD:
-```
-
-## 4. `tasks/lessons.md` Template
-
-```md
-# Lessons
-
-## <YYYY-MM-DD> <Short Title>
-- Incident/bug:
-- Root cause pattern:
-- Early signal missed:
-- Preventative rule:
-- Validation added (test/check/alert):
-- Next trigger to detect sooner:
 ```

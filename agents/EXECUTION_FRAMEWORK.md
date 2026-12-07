@@ -28,7 +28,7 @@ Nothing ships if the code, tests, and `PRD.md` disagree.
 For non-trivial changes (3+ steps, cross-cutting concern, or architectural impact):
 
 - Enter explicit **Plan Mode**.
-- Write a structured plan in `tasks/todo.md`.
+- Write a structured plan.
 - Define the governing `PRD.md` section, scope, constraints, tradeoffs, risks, test strategy, and rollback strategy.
 
 If assumptions break mid-stream:
@@ -53,12 +53,10 @@ For complex work, parallelize investigations and consolidate findings into one s
 
 After each correction:
 
-- Update `tasks/lessons.md`.
 - Capture the repeatable failure pattern.
 - Add a preventative rule.
 - Record the trigger that should catch this earlier next time.
 
-At session start, review relevant lessons before implementation.
 
 ### 1.5 Proof Before Done
 
@@ -118,12 +116,12 @@ For bugs that match Approval-Required criteria, switch modes and request confirm
 
 ## 2. Task Lifecycle Discipline
 
-1. **Plan**: Add checklist items in `tasks/todo.md` with observable outcomes.
+1. **Plan**: Write checklist items with observable outcomes.
 2. **Review**: Confirm the governing `PRD.md` section, direction, and mode (Autonomous vs Approval-Required).
 3. **Execute**: Complete tasks through TDD and mark done only after verification.
 4. **Explain**: Summarize milestone outcomes and tradeoffs.
-5. **Document**: Record final outcomes and `PRD.md` updates in `tasks/todo.md`.
-6. **Capture Lessons**: Add durable learnings to `tasks/lessons.md`.
+5. **Document**: Record final outcomes and `PRD.md` updates in the PR description.
+6. **Capture Lessons**: Turn durable learnings into preventative rules or tests.
 
 ## 3. Core Engineering Principles
 

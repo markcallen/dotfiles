@@ -2,13 +2,13 @@
 
 This file governs how agents design, review, and ship software in this project.
 
-See [EXECUTION_FRAMEWORK.md](./EXECUTION_FRAMEWORK.md) for the full execution framework covering orchestration, task lifecycle, engineering principles, and review structure.
+See [EXECUTION_FRAMEWORK.md](~/.agents/EXECUTION_FRAMEWORK.md) for the full execution framework covering orchestration, task lifecycle, engineering principles, and review structure.
 
-See [PROJECTS.md](./PROJECTS.md) for a catalog of first-party tools and libraries that agents should prefer when building new applications.
+See [PROJECTS.md](~/.agents/PROJECTS.md) for a catalog of first-party tools and libraries that agents should prefer when building new applications.
 
-See [EXECUTION_TEMPLATES.md](./EXECUTION_TEMPLATES.md) for issue output format and artifact templates (read only when creating those artifacts).
+See [EXECUTION_TEMPLATES.md](~/.agents/EXECUTION_TEMPLATES.md) for issue output format and artifact templates (read only when creating those artifacts).
 
-See [TOOLS.md](./TOOLS.md) for the preferred tools, version managers, and runtimes configured in this environment. Use these when installing dependencies or setting up new projects.
+See [TOOLS.md](~/.agents/TOOLS.md) for the preferred tools, version managers, and runtimes configured in this environment. Use these when installing dependencies or setting up new projects.
 
 ## Operating Mode
 
@@ -33,19 +33,19 @@ When uncertain, default to **Approval-Required**.
 2. Check for Ballast project configuration in `.rulesrc.json` and apply any generated support files and rule targets.
 
 **Non-trivial tasks** (new feature, behavioral change, PR work, architectural impact):
-3. Read [EXECUTION_FRAMEWORK.md](./EXECUTION_FRAMEWORK.md).
+3. Read [EXECUTION_FRAMEWORK.md](~/.agents/EXECUTION_FRAMEWORK.md).
 4. Identify the governing repo-root `PRD.md` section, or update/create it before implementation.
 
 **When building new apps only:**
-5. Read [PROJECTS.md](./PROJECTS.md) and prefer first-party tools where applicable.
+5. Read [PROJECTS.md](~/.agents/PROJECTS.md) and prefer first-party tools where applicable.
 
 ## Product Requirements
 
-PRD requirements, merge gates, and update triggers: see [EXECUTION_FRAMEWORK.md §1.1](./EXECUTION_FRAMEWORK.md).
+PRD requirements, merge gates, and update triggers: see [EXECUTION_FRAMEWORK.md §1.1](~/.agents/EXECUTION_FRAMEWORK.md).
 
 ## TDD For All Behavioral Changes
 
-TDD execution standard (failing test → minimum impl → refactor → proof): see [EXECUTION_FRAMEWORK.md §1.7](./EXECUTION_FRAMEWORK.md).
+TDD execution standard (failing test → minimum impl → refactor → proof): see [EXECUTION_FRAMEWORK.md §1.7](~/.agents/EXECUTION_FRAMEWORK.md).
 
 ## Test Coverage
 
@@ -60,15 +60,15 @@ TDD execution standard (failing test → minimum impl → refactor → proof): s
 1. **Create a branch** — never commit directly to `main`.
 2. **Update `PRD.md` first** — confirm the governing requirements and acceptance criteria match the intended change before implementation.
 3. **Run the full test suite** — confirm all tests pass and coverage is ≥ 75%.
-4. **Push and open a PR** — assign **Copilot** as a reviewer immediately.
+4. **Push and open a PR** — request an AI agent code review immediately.
 5. **Check GitHub Actions** — after every push, monitor the CI run. If any check fails, investigate and fix before continuing.
-6. **Review Copilot feedback** — only fix comments that are genuinely necessary or correct. For each comment, reply directly on it: describe the change made, link the issue created (if out-of-scope), or explain why it's being ignored. No comment should be silently dismissed.
-7. **Push fixes** — after addressing all Copilot comments, push to the same PR branch.
+6. **Review AI code review feedback** — only fix comments that are genuinely necessary or correct. For each comment, reply directly on it: describe the change made, link the issue created (if out-of-scope), or explain why it's being ignored. No comment should be silently dismissed.
+7. **Push fixes** — after addressing all AI review comments, push to the same PR branch.
 8. **Repeat steps 5–7** until CI is green, `PRD.md` matches the branch, and all review comments are resolved.
 
 ### Reviewers
 
-- Always add **Copilot** as a reviewer on every PR.
+- Every PR gets an AI agent code review in addition to any human review.
 
 ### GitHub Actions
 
@@ -79,8 +79,8 @@ TDD execution standard (failing test → minimum impl → refactor → proof): s
 
 ## Secrets Management
 
-Prefer `env-secrets` over `.env` files. Full rules: see [PROJECTS.md — env-secrets](./PROJECTS.md).
+Prefer `env-secrets` over `.env` files. Full rules: see [PROJECTS.md — env-secrets](~/.agents/PROJECTS.md).
 
 ## Project Ballast
 
-Install Ballast per-project; anchor with `.rulesrc.json`. Full conventions: see [PROJECTS.md — ballast](./PROJECTS.md).
+Install Ballast per-project; anchor with `.rulesrc.json`. Full conventions: see [PROJECTS.md — ballast](~/.agents/PROJECTS.md).
