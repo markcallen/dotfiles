@@ -202,3 +202,8 @@ esac
 
 # add Pulumi to the PATH
 export PATH=$PATH:/home/marka/.pulumi/bin
+# Go development tools (make setup)
+case ":$PATH:" in *:/Users/mark/go/bin:*) ;; *) export PATH=/Users/mark/go/bin:"$PATH" ;; esac
+
+# Bridge development toolchains
+[ ! -f "$HOME/.local/share/bridge/env" ] || source "$HOME/.local/share/bridge/env"

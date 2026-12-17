@@ -84,13 +84,13 @@ Copy this structure for each significant area of work.
 - R2: `PRD.md` must remain consistent with the code on the branch before work is considered done.
 - R3: Requirements and acceptance criteria implemented in code must have meaningful automated checks or explicit manual verification steps.
 - R4: Changes that affect macOS and Linux behavior must document platform-specific expectations and any verification gaps.
-- R5: The canonical global core is checked in at `agents/AGENTS.md`; the Codex-discovered copy must match it, and installer mappings must point to valid files. Supporting playbooks load on demand.
+- R5: The canonical global core is checked in at `agents/AGENTS.md`; Codex must link directly to it, and installer mappings must point to valid files. Supporting playbooks load on demand.
 
 ### Acceptance Criteria
 - AC1: Agent guidance directs contributors to reconcile assigned acceptance criteria with durable repo intent and update this document when intended behavior changes.
 - AC2: A failing regression test is preferred for reproducible bugs; meaningful checks or documented manual verification cover other relevant behavior.
 - AC3: Repo-local guidance explains how shell, dotbot, and cross-platform changes are verified.
-- AC4: A reproducible check detects Codex-copy drift and validates the agent-rule link mapping in a disposable home.
+- AC4: A reproducible check validates the agent-rule link mapping in a disposable home, including the direct Codex link.
 
 ### Constraints
 - This repository is primarily configuration and scripting, so some behavior may require manual verification in addition to automated tests.
@@ -101,7 +101,7 @@ Copy this structure for each significant area of work.
 - Some config changes are difficult to automate fully across both operating systems.
 
 ### Rollout / Migration
-- Keep repo-local guidance, the canonical core, generated Codex copy, and link checks aligned.
+- Keep repo-local guidance, the canonical core, and link checks aligned.
 
 ### Observability / Verification
 - Automated verification: Use the rule-maintenance checks for this guidance and the submodule's `dotbot/test/test` only for relevant Dotbot behavior.

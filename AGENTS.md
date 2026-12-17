@@ -1,12 +1,12 @@
 # Agent guidance for this dotfiles repository
 
-This file covers this repository. Mark's global defaults are in `agents/AGENTS.md`, installed as `~/.agents/AGENTS.md`; its on-demand files live alongside it. Codex receives a generated copy at `~/.codex/AGENTS.md`. Repo guidance refines those defaults but cannot override platform permissions or explicit user instructions. If the global file is absent, read the checked-in core directly for this repo.
+This file covers this repository. Mark's global defaults are in `agents/AGENTS.md`, installed as `~/.agents/AGENTS.md`; its on-demand files live alongside it. Codex links directly to that core at `~/.codex/AGENTS.md`. Repo guidance refines those defaults but cannot override platform permissions or explicit user instructions. If the global file is absent, read the checked-in core directly for this repo.
 
 ## Repository and safe verification
 
 - Dotbot installs cross-platform Bash, Zsh, Neovim/Lua, Vimscript, and other configuration from `install.conf.yaml`. Preserve the existing symlink layout and keep submodule pointers intentional.
 - `./install` changes the operator's real home, initializes submodules, downloads content, and runs editor setup. Do not run it against the real home for validation. Use `scripts/check-agent-rules.py` for agent-rule mapping and a disposable-home Dotbot link test.
-- Dotbot's own test runner is `dotbot/test/test`; there is no tracked root `test/` directory in this checkout. Run relevant submodule tests only when changing Dotbot behavior, without editing the submodule. Agent-rule changes use `python3 scripts/sync-agent-rules.py --check` and `python3 scripts/check-agent-rules.py`.
+- Dotbot's own test runner is `dotbot/test/test`; there is no tracked root `test/` directory in this checkout. Run relevant submodule tests only when changing Dotbot behavior, without editing the submodule. Agent-rule changes use `python3 scripts/check-agent-rules.py`.
 - Use `uname -s` for macOS/Linux paths. Verify both platforms for shared behavior where practical, or report the missing platform and impact.
 
 ## Style and scope

@@ -59,7 +59,7 @@
     ~/.agents:
     ~/.codex/AGENTS.md:
       create: true
-      path: codex/AGENTS.md
+      path: agents/AGENTS.md
     ~/.claude/CLAUDE.md:
       create: true
       path: claude/CLAUDE.md

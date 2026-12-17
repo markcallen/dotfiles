@@ -18,7 +18,7 @@ import yaml  # noqa: E402 - use Dotbot's pinned YAML parser
 
 EXPECTED = {
     "~/.agents": ROOT / "agents",
-    "~/.codex/AGENTS.md": ROOT / "codex" / "AGENTS.md",
+    "~/.codex/AGENTS.md": ROOT / "agents" / "AGENTS.md",
     "~/.claude/CLAUDE.md": ROOT / "claude" / "CLAUDE.md",
 }
 
@@ -34,9 +34,6 @@ def main():
         if actual_source.resolve() != source.resolve() or not source.exists():
             raise AssertionError("Incorrect or missing source for " + destination)
 
-    core = (ROOT / "agents" / "AGENTS.md").read_bytes()
-    if (ROOT / "codex" / "AGENTS.md").read_bytes() != core:
-        raise AssertionError("Codex copy differs from canonical core")
     claude = (ROOT / "claude" / "CLAUDE.md").read_text(encoding="utf-8")
     if "@~/.agents/AGENTS.md" not in claude:
         raise AssertionError("Claude entrypoint does not import the canonical core")

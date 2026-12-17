@@ -50,3 +50,5 @@ export PATH="$HOME/develop/flutter/bin:$PATH"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+# Go development tools (make setup)
+case ":$PATH:" in *:/Users/mark/go/bin:*) ;; *) export PATH=/Users/mark/go/bin:"$PATH" ;; esac
