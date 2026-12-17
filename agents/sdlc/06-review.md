@@ -4,7 +4,7 @@ Get the change reviewed and merge-ready.
 
 ## When to load this stage
 
-Verification passes and a pull request is being prepared or reviewed.
+Required local verification passes and a pull request is being prepared or reviewed. PR-triggered CI may still be pending.
 
 ## Practices
 
@@ -18,9 +18,9 @@ Verification passes and a pull request is being prepared or reviewed.
   - the latest commit SHA and review status
   - limitations, and migration or rollback concerns
 - Use the repository's pull request template when it has one.
-- Request the repository's configured reviewers, human and automated. Record which commit SHA each review covered, and re-request review after significant pushes.
+- Complete a code review using the reviewer and tool specified by repository rules or PR settings. Do not assume a particular review service. Record which commit SHA each review covered, and re-request review after significant pushes.
 - Optional reviewers do not block forever. Enforce the actual mandatory gates and branch protections.
-- Check CI for the latest pushed commit. Classify each failure as code, flaky test, or infrastructure before acting, and do not rerun blindly.
+- After each code change, rerun the relevant local tests. Before merging, require the required local tests and applicable CI test checks to pass for the latest pushed commit, along with mandatory branch checks. Classify each failure as code, flaky test, or infrastructure before acting, and do not rerun blindly.
 - Triage review findings on their merits. Fix valid findings, explain disagreements, and track authorized out-of-scope work as follow-up tickets. Put a limit on retry and review cycles.
 - Do not merge without authorization.
 
@@ -38,7 +38,7 @@ Give changes flagged as security-sensitive a security-focused review, and do not
 
 ## Exit criteria
 
-Mandatory reviews and CI pass on the latest pushed commit, valid findings are addressed, and the merge is authorized. Next stage: `07-release.md` (Release & Deployment).
+Required tests, mandatory reviews, and CI pass on the latest pushed commit, valid findings are addressed, and the merge is authorized. After the merge, follow the repository's release rules if any release or deployment is needed; otherwise proceed to `09-closure.md` (Closure & Reporting).
 
 ## References
 

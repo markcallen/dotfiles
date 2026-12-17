@@ -1,6 +1,6 @@
 # Release & Deployment
 
-Ship the change through packaging, promotion, and rollout with proof at each step.
+Follow the repository's release and deployment path, with proof at each step that applies.
 
 ## When to load this stage
 
@@ -8,36 +8,30 @@ The change is merged and needs releasing, deploying, or applying to infrastructu
 
 ## Practices
 
-- Release only with authorization. Deploys, production applies, and paid provisioning need explicit approval. Prepare migrations, infrastructure plans, and GitOps changes without applying them until approved.
-- Version releases with semantic versioning where the project publishes versions. Review release notes against the actual changes.
-- Build once and promote the same artifact through each environment. Pin artifacts by version or digest.
-- Treat each step as separate proof: tag, package, image, chart, GitOps promotion, rollout, and health. One does not imply the next.
-- Promote progressively (development, then staging, then production). Use canaries or feature flags for risky changes. Define health and success signals, and the rollback triggers, before rollout.
-- Decouple schema migrations from code deploys. Take a backup before any destructive data change.
-- Have a tested recovery plan, and know the rollback command before deploying.
-- Run smoke tests after deploy and watch the health signals.
+- Read the repository's release rules and workflow to determine whether this change needs a release or deployment, who owns it, and which environments and tools it uses. Do not infer a deployment target from these global rules.
+- Release only with authorization. Deploys, production applies, and paid provisioning need explicit approval unless already authorized. Prepare migrations and infrastructure changes for review before applying them.
+- Review release notes and artifacts against the actual change when the repository publishes them. Pin the artifact promoted through environments when applicable.
+- Treat each applicable step as separate proof. A tag, package, image, configuration change, rollout, and health check establish different states.
+- Follow the repository's rollout order, health signals, rollback triggers, and recovery procedure. Plan recovery before a risky release.
+- Test the released behaviour and monitor relevant health signals where the repository's workflow calls for it.
 
-### Infrastructure
+### Infrastructure, when applicable
 
-- Verify cloud identity and region, and the Kubernetes context and namespace, before any remote command.
-- Prefer the repository's GitOps conventions.
-- Render, lint, and plan, then review the plan's diff before any authorized apply.
-- Avoid direct production drift.
-- Local container or local-cluster evidence is not proof of production.
+- Follow the repository's infrastructure and deployment rules. Verify the identity and target environment relevant to each remote action.
+- Render, lint, and plan where supported, then review the resulting diff before an authorized apply.
+- Avoid direct production drift. Local environment checks are not proof of production health.
 
 ## Security
 
-- Sign artifacts and produce build provenance and a software bill of materials (SBOM) where supported.
-- Scan images and dependencies before promotion.
-- Use least-privilege deploy credentials.
-- Review infrastructure plans for exposure: public storage, open network rules, and widened access.
+- Use the repository's configured signing, provenance, scanning, and artifact checks where applicable.
+- Use least-privilege deploy credentials and review infrastructure plans for widened exposure.
 - Rotate secrets affected by the change.
 
 Read `../SECURITY.md` when the task touches authentication, data, infrastructure, or agent tooling.
 
 ## Exit criteria
 
-The release is rolled out and health is confirmed, with a recovery plan in place. Next stage: `09-closure.md` (Closure & Reporting), or `08-operations.md` if the rollout degrades service.
+The repository's required release steps are complete and their health is verified. Next stage: `09-closure.md` (Closure & Reporting), or `08-operations.md` if a running service degrades. If no release is needed, go directly from review to closure.
 
 ## References
 

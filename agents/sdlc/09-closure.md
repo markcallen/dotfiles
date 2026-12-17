@@ -17,7 +17,7 @@ Work has reached a stopping point and needs reporting, or the ticket needs updat
   - the reviewed commit SHA
   - limitations, and migration or rollback concerns
 - Record unresolved work as follow-up tickets, and list authorized next actions.
-- Make sure documentation, the spec, and the changelog reflect what shipped.
+- Make sure documentation, the spec, and any relevant changelog reflect the verified state of the change.
 - Clean up only what this run created: branches, worktrees, and temporary resources.
 - Keep only durable, reviewed lessons.
 

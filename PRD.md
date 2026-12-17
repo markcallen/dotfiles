@@ -85,12 +85,14 @@ Copy this structure for each significant area of work.
 - R3: Requirements and acceptance criteria implemented in code must have meaningful automated checks or explicit manual verification steps.
 - R4: Changes that affect macOS and Linux behavior must document platform-specific expectations and any verification gaps.
 - R5: The canonical global core is checked in at `agents/AGENTS.md`; Codex and Claude entrypoints both link to that single file, and installer mappings must point to valid files. The core routes each task to one SDLC stage file in `agents/sdlc/`; `SECURITY.md` and other reference files load on demand.
+- R6: Global SDLC rules permit PR preparation after required local checks, require applicable PR CI tests and mandatory checks before merge, and defer assignees, reviewers, deployment systems, and release steps to repository rules.
 
 ### Acceptance Criteria
 - AC1: Agent guidance directs contributors to reconcile assigned acceptance criteria with durable repo intent and update this document when intended behavior changes.
 - AC2: A failing regression test is preferred for reproducible bugs; meaningful checks or documented manual verification cover other relevant behavior.
 - AC3: Repo-local guidance explains how shell, dotbot, and cross-platform changes are verified.
 - AC4: A reproducible check validates that the Codex and Claude entrypoints link to the canonical core in a disposable home.
+- AC5: Stage guidance does not require PR-triggered CI before opening a PR, name a universal ticket owner or reviewer service, or assume a deployment target.
 
 ### Constraints
 - This repository is primarily configuration and scripting, so some behavior may require manual verification in addition to automated tests.
@@ -112,3 +114,4 @@ Copy this structure for each significant area of work.
 - 2026-10-10: Made rule loading verifiable and changed requirement/test guidance to match task scope and actual repository checks.
 - 2026-12-17: Codex and Claude now load the same `agents/AGENTS.md` through symlinks; removed the generated Codex copy and Claude import wrapper.
 - 2026-12-17: Replaced `EXECUTION_FRAMEWORK.md` with SDLC stage files (`agents/sdlc/01-intake.md` to `09-closure.md`) and `SECURITY.md`; the core now routes tasks by stage.
+- 2026-12-17: Made CI a pre-merge gate and moved ticket ownership, reviewer selection, and deployment specifics to repository rules.

@@ -14,7 +14,7 @@ Requirements are agreed and the approach, architecture, or cross-repo order is n
 - Record significant decisions, with the alternatives considered and their trade-offs, in the repository's decision records where it keeps them.
 - Plan verification up front: which test or check proves each acceptance criterion.
 - Design for compatibility: version APIs and schemas, use expand-and-contract migrations, and put risky behaviour behind a flag when it must ship dark.
-- Plan rollout and rollback before implementation, including how a failed migration is recovered.
+- When a release or migration is needed, follow the repository's rollout and rollback rules and plan recovery before implementation.
 - Plan observability for new behaviour: logs, metrics, traces, and the alerts that would show it failing.
 - Prefer existing dependencies. Evaluate any new one for maintenance, licence, and security, and pin a compatible version.
 - **Cross-repository changes:** verify each repository, branch, dependency version, API compatibility, owner, and release order. Coordinate linked pull requests. One repository's CI does not cover another.
@@ -25,7 +25,7 @@ Threat-model the change: trust boundaries, entry points, tenant isolation, and a
 
 ## Exit criteria
 
-A plan sized to the task exists, with verification steps, a rollback approach, and release order where relevant. Next stage: `04-implementation.md` (Implementation).
+A plan sized to the task exists, with verification steps and, where relevant, a rollback approach and release order. Next stage: `04-implementation.md` (Implementation).
 
 ## References
 

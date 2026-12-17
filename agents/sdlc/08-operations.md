@@ -8,7 +8,7 @@ Something is broken in a running environment, or monitoring needs attention.
 
 ## Practices
 
-- Verify the environment, cloud identity, and cluster context before any remote action.
+- Verify the environment and identity relevant to the action, using the repository's operational and deployment rules for its systems.
 - Diagnose read-only by default. Any write to a running environment needs authorization; keep writes to the minimum that mitigates.
 - Preserve operational evidence (logs, metrics, traces, events, and a timeline) before changing anything.
 - Mitigate first, then find root cause. Rolling back or switching off a feature flag usually beats a hot fix.

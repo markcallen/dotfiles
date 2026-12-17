@@ -37,9 +37,9 @@ Detailed security checklists, read on demand from any SDLC stage when a task tou
 
 ## Infrastructure and cloud access
 
-- Verify cloud identity, region, cluster context, namespace, and environment before any remote action.
+- For cloud or cluster actions, verify the identity, region, context, namespace, and environment that apply to the repository's deployment setup.
 - Use least-privilege, tenant-scoped identities.
-- Plan and review before any authorized apply; avoid direct production drift.
+- Follow repository rules for planning, reviewing, and applying infrastructure changes; avoid direct production drift.
 - Never disable protections or bypass a denied action to finish a workflow.
 
 ## Supply chain and dependencies
