@@ -85,8 +85,8 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "${HOMEBREW_PREFIX}/opt/nvm/nvm.sh" ] && \. "${HOMEBREW_PREFIX}/opt/nvm/nvm.sh"  # This loads nvm
 [ -s "${HOMEBREW_PREFIX}/opt/nvm/etc/bash_completion.d/nvm" ] && \. "${HOMEBREW_PREFIX}/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
-nvm install 20
-nvm alias default 20
+nvm install 26
+nvm alias default 26
 
 # Install the TypeScript / JavaScript language server for neovim
 npm install -g typescript typescript-language-server
