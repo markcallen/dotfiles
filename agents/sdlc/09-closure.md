@@ -16,7 +16,7 @@ Work has reached a stopping point and needs reporting, or the ticket needs updat
   - the exact checks run and their results
   - the reviewed commit SHA
   - limitations, and migration or rollback concerns
-- Record unresolved work as follow-up tickets, and list authorized next actions.
+- Record unresolved work as follow-up tickets, and list authorized next actions. Confirm the branch task file was consolidated into the tracker and deleted before merge.
 - Make sure documentation, the spec, and any relevant changelog reflect the verified state of the change.
 - Clean up only what this run created: branches, worktrees, and temporary resources.
 - Keep only durable, reviewed lessons.

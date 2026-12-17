@@ -4,8 +4,7 @@ Detailed security checklists, read on demand from any SDLC stage when a task tou
 
 ## Severity levels
 
-- **Critical:** security breach, data loss, outage, or irreversible impact.
-- **High:** major user impact, or a practical exploit needing little access.
+- **High:** security breach, data loss, outage, irreversible impact, major user impact, or a practical exploit needing little access. Blocks merge.
 - **Medium:** bounded correctness, reliability, or security risk.
 - **Low:** minor maintainability or defence-in-depth issue.
 

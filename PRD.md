@@ -114,4 +114,5 @@ Copy this structure for each significant area of work.
 - 2026-10-10: Made rule loading verifiable and changed requirement/test guidance to match task scope and actual repository checks.
 - 2026-12-17: Codex and Claude now load the same `agents/AGENTS.md` through symlinks; removed the generated Codex copy and Claude import wrapper.
 - 2026-12-17: Replaced `EXECUTION_FRAMEWORK.md` with SDLC stage files (`agents/sdlc/01-intake.md` to `09-closure.md`) and `SECURITY.md`; the core now routes tasks by stage.
+- 2026-12-17: Removed `agents/PROJECTS.md`; first-party tool guidance and deployment ownership now come from Ballast's `sdlc-tools` rule and each repository's rules. Severity uses High, Medium, and Low. Branch task files are one per branch, consolidated into the tracker during the PR, and deleted before merge.
 - 2026-12-17: Made CI a pre-merge gate and moved ticket ownership, reviewer selection, and deployment specifics to repository rules.

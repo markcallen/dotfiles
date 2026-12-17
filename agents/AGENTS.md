@@ -22,7 +22,7 @@ Work follows a software development lifecycle (SDLC). Before acting, decide whic
 - **Trivial changes** (small, obvious, reversible, and not security-sensitive) may skip stages 1 to 3. Still load `04-implementation.md` and `05-testing.md`, and report as below.
 - Reference files beside this one in `~/.agents/` are read on demand from any stage:
   - `SECURITY.md` when a task touches authentication, data, infrastructure, or agent tooling.
-  - `PROJECTS.md` when a first-party tool could fit the task.
+  - First-party tools: read the repository's Ballast `sdlc-tools` rule when it is installed. It names each tool, when it fits, and its alternative.
   - `TOOLS.md` when selecting or installing runtimes, CLIs, or dependencies.
   - `EXECUTION_TEMPLATES.md` when writing a plan, finding, pull request description, or handoff.
   - `MAINTENANCE.md` when changing these rules or troubleshooting how they load.

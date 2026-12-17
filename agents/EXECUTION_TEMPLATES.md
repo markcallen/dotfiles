@@ -12,13 +12,13 @@ Evidence: <reproduction, code path, check or log excerpt>
 Fix: <specific change>
 ```
 
-## Task/run plan (complex work only)
+## Branch task file
 
-Use a unique path such as `tasks/<issue-or-run-id>.md` when the repo wants a file.
+One per branch, using the repository's convention (for example `tasks/todo.md`). Consolidate it into the issue tracker and delete it during the PR.
 
 ```md
 # <task and issue link>
-Repo/branch/run ID: <...>
+Repo/branch: <...>
 Scope and acceptance criteria: <...>
 Dependencies/owners: <...>
 Steps and verification: <...>

@@ -9,7 +9,7 @@ Requirements are agreed and the approach, architecture, or cross-repo order is n
 ## Practices
 
 - Plan in proportion to the task. Use the agent's native planning when available.
-- For complex work, record a run-specific plan such as `tasks/<issue-or-run-id>.md`. Never overwrite another run's shared checklist such as `tasks/todo.md`.
+- Track the branch's work in one Markdown file per branch, using the repository's convention (for example `tasks/todo.md`). It holds scope, acceptance criteria, the checklist, and test evidence for that branch only; it is consolidated and deleted during the PR.
 - Read the existing architecture and follow established patterns. Prefer the smallest change that meets the acceptance criteria.
 - Record significant decisions, with the alternatives considered and their trade-offs, in the repository's decision records where it keeps them.
 - Plan verification up front: which test or check proves each acceptance criterion.

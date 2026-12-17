@@ -1,6 +1,6 @@
 # Maintaining and loading the rules
 
-The canonical global core is `agents/AGENTS.md`. Codex and Claude both load this one file; there is no generated copy to sync. CI runs the isolated installer check. The core routes each task to one SDLC stage file in `agents/sdlc/`; `SECURITY.md`, the tool catalog, runtime guidance, and templates are read on demand. Keep stage files tool-neutral; tool-specific guidance belongs in `PROJECTS.md` and `TOOLS.md`. Keep the core concise and tool-neutral, since both tools load it verbatim.
+The canonical global core is `agents/AGENTS.md`. Codex and Claude both load this one file; there is no generated copy to sync. CI runs the isolated installer check. The core routes each task to one SDLC stage file in `agents/sdlc/`; `SECURITY.md`, runtime guidance, and templates are read on demand. Keep stage files tool-neutral. First-party tool guidance belongs to Ballast's `sdlc-tools` rule in each repository, and deployment ownership to that repository's own rules; runtime setup belongs in `TOOLS.md`. Keep the core concise and tool-neutral, since both tools load it verbatim.
 
 ## Loading path
 
@@ -34,7 +34,7 @@ Check the policy against these cases with the relevant section open; record any 
 | Conflicting repo instruction | Reconcile with user intent and applicable precedence; surface unresolved conflict. |
 | Read-only task | Research and report; do not make external writes. |
 | Ordinary bug | Reproduce, prefer focused regression, implement authorized fix, run relevant checks. |
-| Cross-repo feature | Use isolated branches/run paths and verify each repo's API and release order. |
+| Cross-repo feature | Use one branch and branch task file per repo, and verify each repo's API and release order. |
 | Schema preparation vs production apply | Write migration and test/plan locally; seek authorization for an unapproved production apply. |
 | Absent reviewer or MCP | Use available optional tooling, report gap, respect mandatory gates. |
 | Red CI | Inspect latest SHA's failure and distinguish code from infrastructure; do not claim CI verified. |
