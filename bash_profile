@@ -63,6 +63,9 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # Added by Antigravity CLI installer
 export PATH="/home/marka/.local/bin:$PATH"
 
+# Go development tools (make setup)
+case ":$PATH:" in *:"$HOME/go/bin":*) ;; *) export PATH="$HOME/go/bin:$PATH" ;; esac
+
 # nvm - loaded last so its node takes precedence over brew
 if [ -d "$HOME/.nvm" ]; then
   export NVM_DIR="$HOME/.nvm"

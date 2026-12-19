@@ -208,3 +208,9 @@ export PATH=$PATH:/home/marka/.pulumi/bin
 export PATH="/home/marka/.local/bin:$PATH"
 
 export PATH="/home/marka/development/flutter/bin:$PATH"
+
+# Go development tools (make setup)
+case ":$PATH:" in *:"$HOME/go/bin":*) ;; *) export PATH="$HOME/go/bin:$PATH" ;; esac
+
+# Bridge development toolchains
+[ ! -f "$HOME/.local/share/bridge/env" ] || source "$HOME/.local/share/bridge/env"
