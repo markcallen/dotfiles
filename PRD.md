@@ -84,15 +84,15 @@ Copy this structure for each significant area of work.
 - R2: `PRD.md` must remain consistent with the code on the branch before work is considered done.
 - R3: Requirements and acceptance criteria implemented in code must have meaningful automated checks or explicit manual verification steps.
 - R4: Changes that affect macOS and Linux behavior must document platform-specific expectations and any verification gaps.
-- R5: The canonical global core is checked in at `agents/AGENTS.md`; Codex and Claude entrypoints both link to that single file, and installer mappings must point to valid files. The core routes each task to one SDLC stage file in `agents/sdlc/`; `SECURITY.md` and other reference files load on demand.
-- R6: Global SDLC rules permit PR preparation after required local checks, require applicable PR CI tests and mandatory checks before merge, and defer assignees, reviewers, deployment systems, and release steps to repository rules.
+- R5: Ballast owns and distributes portable user-level SDLC rules. Dotfiles keeps a handoff for old symlinks and invokes Ballast's user-rules installer when available. It does not link provider entrypoints or duplicate the reusable stages.
+- R6: User-level SDLC rules defer assignees, reviewers, deployment systems, release steps, and project tools to repository rules. Their use is optional when Ballast or a tracker is absent.
 
 ### Acceptance Criteria
 - AC1: Agent guidance directs contributors to reconcile assigned acceptance criteria with durable repo intent and update this document when intended behavior changes.
 - AC2: A failing regression test is preferred for reproducible bugs; meaningful checks or documented manual verification cover other relevant behavior.
 - AC3: Repo-local guidance explains how shell, dotbot, and cross-platform changes are verified.
-- AC4: A reproducible check validates that the Codex and Claude entrypoints link to the canonical core in a disposable home.
-- AC5: Stage guidance does not require PR-triggered CI before opening a PR, name a universal ticket owner or reviewer service, or assume a deployment target.
+- AC4: A disposable-home check verifies that bootstrap installs through Ballast without touching the operator's user config, and an older Ballast leaves a readable handoff.
+- AC5: Stage guidance in Ballast does not require PR-triggered CI before opening a PR, name a universal ticket owner or reviewer service, or assume a deployment target.
 
 ### Constraints
 - This repository is primarily configuration and scripting, so some behavior may require manual verification in addition to automated tests.
@@ -116,3 +116,6 @@ Copy this structure for each significant area of work.
 - 2026-12-17: Replaced `EXECUTION_FRAMEWORK.md` with SDLC stage files (`agents/sdlc/01-intake.md` to `09-closure.md`) and `SECURITY.md`; the core now routes tasks by stage.
 - 2026-12-17: Removed `agents/PROJECTS.md`; first-party tool guidance and deployment ownership now come from Ballast's `sdlc-tools` rule and each repository's rules. Severity uses High, Medium, and Low. Branch task files are one per branch, consolidated into the tracker during the PR, and deleted before merge.
 - 2026-12-17: Made CI a pre-merge gate and moved ticket ownership, reviewer selection, and deployment specifics to repository rules.
+# Ballast-owned portable SDLC rules
+
+Reusable user-level SDLC rules are authored and versioned in Ballast. Dotfiles keeps only a handoff file for existing symlinks and runs `ballast user-rules install` when the installed Ballast supports it. Ballast writes the shared core into the user data directory and adds provider-specific references without replacing unrelated user instructions. Update Ballast before adopting this dotfiles branch; an older Ballast leaves the handoff in place and prints the command to run after upgrading.
