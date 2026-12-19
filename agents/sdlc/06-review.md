@@ -22,7 +22,7 @@ Required local verification passes and a pull request is being prepared or revie
 - Optional reviewers do not block forever. Enforce the actual mandatory gates and branch protections.
 - After each code change, rerun the relevant local tests. Before merging, require the required local tests and applicable CI test checks to pass for the latest pushed commit, along with mandatory branch checks. Classify each failure as code, flaky test, or infrastructure before acting, and do not rerun blindly.
 - Triage review findings on their merits. Fix valid findings, explain disagreements, and track authorized out-of-scope work as follow-up tickets. Put a limit on retry and review cycles.
-- **Consolidate the branch task file** after the last review cycle and before merge: resolve each unchecked item, promote it to the issue tracker with its link in the PR description, or remove it if it no longer applies. Then delete the file in a final commit and confirm CI on that commit. Do not merge while any item is untriaged.
+- **Consolidate the branch task file** before requesting the final review, not after it: resolve each unchecked item, promote it to the issue tracker with its link in the PR description, or remove it if it no longer applies. Copy any outcome and test evidence the PR needs into its description, then delete the file. The final review and CI must cover the commit that deletes it; if the review-cycle limit is reached first, report the PR as review-pending. Do not merge while any item is untriaged.
 - Do not merge without authorization.
 
 ### Reviewing a change
