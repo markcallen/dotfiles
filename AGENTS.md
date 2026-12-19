@@ -1,6 +1,6 @@
 # Agent guidance for this dotfiles repository
 
-This file covers this repository. Portable global SDLC guidance is owned by Ballast and installed with `ballast user-rules install`. The `agents/AGENTS.md` file is a migration handoff for older dotfiles symlinks. Repo guidance refines those defaults but cannot override platform permissions or explicit user instructions.
+This file covers this repository. Portable global SDLC guidance is owned by Ballast and installed with `ballast user-rules install`. Install a compatible Ballast and run that command while the old dotfiles checkout is available, before adopting this branch. The `agents/AGENTS.md` file remains as a migration handoff for older dotfiles symlinks; keep the checkout in place until Ballast has migrated them. Repo guidance refines those defaults but cannot override platform permissions or explicit user instructions.
 
 ## Repository and safe verification
 
