@@ -56,13 +56,9 @@
       path: config/nvim
     ~/.yarnrc:
     ~/.gitmux.conf:
-    ~/.agents:
-    ~/.codex/AGENTS.md:
-      path: agents/AGENTS.md
-    ~/.claude/CLAUDE.md:
-      path: claude/CLAUDE.md
 
 - shell:
+  - [scripts/install-ballast-user-rules.sh, Install portable Ballast user rules]
   - [vim +'PlugInstall --sync' +qall, Install PlugInstall for vim]
   - [vim +'GoInstallBinaries' +qall, Install Go for vim]
   - [vim +'PlugUpdate' +qall, PlugUpdate for vim]
