@@ -202,8 +202,15 @@ esac
 
 # add Pulumi to the PATH
 export PATH=$PATH:/home/marka/.pulumi/bin
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/marka/.local/bin:$PATH"
+
+export PATH="/home/marka/development/flutter/bin:$PATH"
+
 # Go development tools (make setup)
-case ":$PATH:" in *:/Users/mark/go/bin:*) ;; *) export PATH=/Users/mark/go/bin:"$PATH" ;; esac
+case ":$PATH:" in *:"$HOME/go/bin":*) ;; *) export PATH="$HOME/go/bin:$PATH" ;; esac
 
 # Bridge development toolchains
 [ ! -f "$HOME/.local/share/bridge/env" ] || source "$HOME/.local/share/bridge/env"
