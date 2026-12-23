@@ -106,3 +106,5 @@ Copy this structure for each significant area of work.
 ### Change Log
 - 2026-04-12: Established repo-root `PRD.md` as the canonical product and operator contract for non-trivial changes in this repository.
 - 2026-12-23: Kept installation and verification requirements scoped to the shell, editor, and other dotfiles managed here.
+- 2026-12-23: Resolved the GitHub and Gist credential helper through `PATH` so the same Git configuration works with Homebrew on macOS and Linux.
+- 2026-12-23: The installer invokes Dotbot with `python3` to work when `python` is unavailable through pyenv.
