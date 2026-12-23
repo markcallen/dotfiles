@@ -26,10 +26,10 @@
 [safe]
 	directory = /home/marka/src/flutter-setup
 [credential "https://github.com"]
-	helper = 
+	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
+	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [url "git@maplabs.github.com:Map-Labs-LLC/"]
 	insteadOf = ssh://git@github.com/Map-Labs-LLC/

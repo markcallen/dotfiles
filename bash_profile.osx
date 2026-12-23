@@ -18,13 +18,6 @@ if type brew &>/dev/null; then
   fi
 fi
 
-# nvm
-if [ -d $HOME/.nvm ]; then
-  export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-fi
-
 # The next line updates PATH for the Google Cloud SDK.
 [[ -r /usr/local/google-cloud-sdk/path.bash.inc ]] && source '/usr/local/google-cloud-sdk/path.bash.inc'
 
@@ -104,10 +97,6 @@ if [ "$is_interactive" -eq 1 ]; then
   alias flushdns="sudo killall -HUP mDNSResponder"
 
   test -e "${HOME}/.iterm2_shell_integration.bash" && source "${HOME}/.iterm2_shell_integration.bash"
-
-  function cursor {
-    open -a "/Applications/Cursor.app" "$@"
-  }
 
   [ -r ~/.bashrc ] && . ~/.bashrc
 fi

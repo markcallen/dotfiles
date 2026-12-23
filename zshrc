@@ -123,9 +123,23 @@ fi
 # nvm
 if [ -d $HOME/.nvm ]; then
   export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_com
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 fi
 
-# local env-secrets wrappers
-alias codex-local='env-secrets aws -s marka/local -- codex'
+# brew-managed nvm doesn't call hash -r after switching versions; wrap it so zsh
+# doesn't serve the cached brew node after nvm use/install.
+if (( $+functions[nvm] )); then
+  functions[_nvm_orig]=$functions[nvm]
+  nvm() {
+    _nvm_orig "$@"
+    if [[ "$1" == use || "$1" == install ]]; then
+      hash -r 2>/dev/null || true
+    fi
+  }
+fi
+
+# Local user tools
+export PATH="/home/marka/.local/bin:$PATH"
+
+export PATH="/home/marka/development/flutter/bin:$PATH"

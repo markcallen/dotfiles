@@ -171,9 +171,6 @@ alias k=kubectl
 #dns
 alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
 
-# local env-secrets wrappers
-alias codex-local='env-secrets aws -s marka/local -- codex'
-
 fixssh() {
   eval $(tmux show-env | sed -n 's/^\(SSH_[^=]*\)=\(.*\)/export \1="\2"/p')
 }
@@ -182,10 +179,6 @@ alias onport='sudo lsof -i -P | grep LISTEN | grep $1'
 
 if [ -d "$HOME/.aftman" ]; then
   . "$HOME/.aftman/env"
-fi
-
-if [ -f $HOME/.local/bin/linux-help ]; then
-  alias ask='function _ask() { $HOME/.local/bin/linux-help ask "$*"; }; _ask'
 fi
 
 export PATH=$PATH:$HOME/.local/bin
@@ -202,8 +195,12 @@ esac
 
 # add Pulumi to the PATH
 export PATH=$PATH:/home/marka/.pulumi/bin
+
+
+export PATH="/home/marka/development/flutter/bin:$PATH"
+
 # Go development tools (make setup)
-case ":$PATH:" in *:/Users/mark/go/bin:*) ;; *) export PATH=/Users/mark/go/bin:"$PATH" ;; esac
+case ":$PATH:" in *:"$HOME/go/bin":*) ;; *) export PATH="$HOME/go/bin:$PATH" ;; esac
 
 # Bridge development toolchains
 [ ! -f "$HOME/.local/share/bridge/env" ] || source "$HOME/.local/share/bridge/env"
