@@ -139,11 +139,7 @@ if (( $+functions[nvm] )); then
   }
 fi
 
-# local env-secrets wrappers
-alias codex-local='env-secrets aws -s marka/local -- codex'
-
-
-# Added by Antigravity CLI installer
+# Local user tools
 export PATH="/home/marka/.local/bin:$PATH"
 
 export PATH="/home/marka/development/flutter/bin:$PATH"

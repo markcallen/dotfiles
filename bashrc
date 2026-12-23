@@ -171,9 +171,6 @@ alias k=kubectl
 #dns
 alias flushdns='sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder'
 
-# local env-secrets wrappers
-alias codex-local='env-secrets aws -s marka/local -- codex'
-
 fixssh() {
   eval $(tmux show-env | sed -n 's/^\(SSH_[^=]*\)=\(.*\)/export \1="\2"/p')
 }
@@ -182,10 +179,6 @@ alias onport='sudo lsof -i -P | grep LISTEN | grep $1'
 
 if [ -d "$HOME/.aftman" ]; then
   . "$HOME/.aftman/env"
-fi
-
-if [ -f $HOME/.local/bin/linux-help ]; then
-  alias ask='function _ask() { $HOME/.local/bin/linux-help ask "$*"; }; _ask'
 fi
 
 export PATH=$PATH:$HOME/.local/bin
@@ -203,9 +196,6 @@ esac
 # add Pulumi to the PATH
 export PATH=$PATH:/home/marka/.pulumi/bin
 
-
-# Added by Antigravity CLI installer
-export PATH="/home/marka/.local/bin:$PATH"
 
 export PATH="/home/marka/development/flutter/bin:$PATH"
 

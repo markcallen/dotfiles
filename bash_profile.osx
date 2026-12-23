@@ -98,10 +98,6 @@ if [ "$is_interactive" -eq 1 ]; then
 
   test -e "${HOME}/.iterm2_shell_integration.bash" && source "${HOME}/.iterm2_shell_integration.bash"
 
-  function cursor {
-    open -a "/Applications/Cursor.app" "$@"
-  }
-
   [ -r ~/.bashrc ] && . ~/.bashrc
 fi
 

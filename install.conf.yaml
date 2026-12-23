@@ -58,7 +58,6 @@
     ~/.gitmux.conf:
 
 - shell:
-  - [scripts/install-ballast-user-rules.sh, Install portable Ballast user rules]
   - [vim +'PlugInstall --sync' +qall, Install PlugInstall for vim]
   - [vim +'GoInstallBinaries' +qall, Install Go for vim]
   - [vim +'PlugUpdate' +qall, PlugUpdate for vim]

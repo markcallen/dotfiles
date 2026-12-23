@@ -60,7 +60,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 
-# Added by Antigravity CLI installer
+# Local user tools
 export PATH="/home/marka/.local/bin:$PATH"
 
 # Go development tools (make setup)
