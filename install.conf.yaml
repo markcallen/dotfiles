@@ -58,9 +58,9 @@
     ~/.gitmux.conf:
 
 - shell:
-  - [vim +'PlugInstall --sync' +qall, Install PlugInstall for vim]
+  - [scripts/run-vim-plug.sh install, Install Vim plugins]
   - [vim +'GoInstallBinaries' +qall, Install Go for vim]
-  - [vim +'PlugUpdate' +qall, PlugUpdate for vim]
+  - [scripts/run-vim-plug.sh update, Update Vim plugins]
   - [vim +'CocInstall coc-tsserver coc-json coc-html coc-css' +qall]
   - [nvim +qall, Setup nvim]
   - [nvim +'MasonInstallAll' +qall, Install LSP for nvim]
