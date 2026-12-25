@@ -109,3 +109,4 @@ Copy this structure for each significant area of work.
 - 2026-12-23: Resolved the GitHub and Gist credential helper through `PATH` so the same Git configuration works with Homebrew on macOS and Linux.
 - 2026-12-23: The installer invokes Dotbot with `python3` to work when `python` is unavailable through pyenv.
 - 2026-12-24: Vim plugin installation and updates run in noninteractive Vim, with plugin failures surfaced as installer errors.
+- 2026-12-25: Pinned the bundled vim-plug file and installer download to the same upstream revision to keep repeat installs stable.
